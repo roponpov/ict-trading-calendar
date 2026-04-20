@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT Forex Mastery Calendar 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060810;
+  --surface: #0b0d18;
+  --card: #0f1120;
+  --border: rgba(255,255,255,0.05);
+  --border2: rgba(255,255,255,0.1);
+  --text: #e8eaf6;
+  --muted: #5c6380;
+  --muted2: #8b93b8;
+
+  /* Phase colors */
+  --p1: #00d4aa;   /* Foundation — teal */
+  --p2: #f5a623;   /* Structure — amber */
+  --p3: #7b68ee;   /* Confluence — purple */
+  --p4: #e8ff47;   /* Execution — lime */
+  --p5: #ff6b6b;   /* Mastery — red */
+
+  /* Topic type colors */
+  --theory:   #4fc3f7;
+  --chart:    #81c784;
+  --practice: #ffb74d;
+  --review:   #ce93d8;
+  --journal:  #f06292;
+  --model:    #e8ff47;
+  --rest:     #455a64;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lora', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(0,212,170,0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 70% at 90% 100%, rgba(123,104,238,0.05) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.008'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── HEADER ── */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6,8,16,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.app-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.app-logo .logo-main {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--p1);
+  line-height: 1;
+}
+
+.app-logo .logo-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.model-badge {
+  background: linear-gradient(135deg, rgba(232,255,71,0.15), rgba(232,255,71,0.05));
+  border: 1px solid rgba(232,255,71,0.4);
+  color: var(--p4);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding: 5px 12px;
+  border-radius: 4px;
+}
+
+.session-info {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  text-align: right;
+  line-height: 1.6;
+}
+
+.session-info span {
+  color: var(--p1);
+  font-weight: 600;
+}
+
+.phase-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.phase-pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  padding: 4px 11px;
+  border-radius: 3px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.phase-pill.active { opacity: 1; }
+.phase-pill:not(.active) { opacity: 0.35; }
+.phase-pill:hover { opacity: 0.8; }
+
+/* ── LEGEND ── */
+.legend-strip {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 20px;
+  background: rgba(255,255,255,0.01);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted2);
+  letter-spacing: 0.5px;
+}
+
+.leg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* ── RECOMMENDED MODEL BANNER ── */
+.model-banner {
+  position: relative;
+  z-index: 1;
+  margin: 24px 20px 0;
+  background: linear-gradient(135deg, #0f1a12, #131a0e);
+  border: 1px solid rgba(232,255,71,0.25);
+  border-left: 4px solid var(--p4);
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.banner-icon { font-size: 32px; flex-shrink: 0; margin-top: 2px; }
+
+.banner-content h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--p4);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.banner-content p {
+  font-size: 13px;
+  color: var(--muted2);
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+.banner-content strong { color: var(--text); }
+
+.banner-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.banner-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: rgba(232,255,71,0.08);
+  color: var(--p4);
+  border: 1px solid rgba(232,255,71,0.2);
+  letter-spacing: 0.5px;
+}
+
+/* ── MAIN ── */
+.main {
+  position: relative;
+  z-index: 1;
+  padding: 0 16px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── MONTH BLOCK ── */
+.month-block { margin-top: 36px; }
+
+.month-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-left: 4px;
+  flex-wrap: wrap;
+}
+
+.month-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.month-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.month-phase-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid;
+  margin-left: auto;
+  letter-spacing: 1px;
+}
+
+/* ── DOW / WEEK ROWS ── */
+.dow-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.dow-label {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  padding: 4px 0;
+}
+
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 3px;
+}
+
+/* ── DAY CELL ── */
+.day-cell {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 8px 9px;
+  min-height: 115px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.day-cell:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+  z-index: 3;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.day-cell.empty {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.day-cell.today {
+  border-color: rgba(0,212,170,0.5) !important;
+  background: rgba(0,212,170,0.04) !important;
+  box-shadow: 0 0 20px rgba(0,212,170,0.08);
+}
+
+.day-cell.past { opacity: 0.38; }
+
+/* Type left border */
+.day-cell.theory-day   { border-left: 2px solid var(--theory); }
+.day-cell.chart-day    { border-left: 2px solid var(--chart); }
+.day-cell.practice-day { border-left: 2px solid var(--practice); }
+.day-cell.review-day   { border-left: 2px solid var(--review); }
+.day-cell.journal-day  { border-left: 2px solid var(--journal); }
+.day-cell.model-day    { border-left: 2px solid var(--model); }
+.day-cell.rest-day-c   { border-left: 2px solid var(--rest); }
+
+.day-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.today-pip {
+  width: 5px; height: 5px;
+  background: var(--p1);
+  border-radius: 50%;
+}
+
+.day-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 5px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.day-topic {
+  font-family: 'Syne', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.day-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.day-task-line {
+  font-size: 9.5px;
+  color: var(--muted2);
+  line-height: 1.35;
+  display: flex;
+  gap: 4px;
+}
+
+.day-task-line::before {
+  content: '·';
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.time-tag {
+  position: absolute;
+  bottom: 6px; right: 7px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: var(--muted);
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: #0d0f1e;
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 0;
+  position: relative;
+  animation: popIn 0.18s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.93) translateY(10px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-top-bar {
+  height: 4px;
+  border-radius: 14px 14px 0 0;
+}
+
+.modal-inner { padding: 24px 26px 28px; }
+
+.modal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: var(--muted2);
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.modal-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.modal-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.modal-type-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  margin-top: 8px;
+}
+
+.modal-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid;
+  letter-spacing: 1px;
+}
+
+.modal-section {
+  margin-bottom: 16px;
+}
+
+.modal-section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-schedule {
+  background: rgba(0,212,170,0.04);
+  border: 1px solid rgba(0,212,170,0.12);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.modal-schedule .time-slot {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  margin-bottom: 6px;
+  align-items: flex-start;
+}
+
+.modal-schedule .time-slot:last-child { margin-bottom: 0; }
+
+.modal-schedule .time-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--p1);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.modal-schedule .time-desc {
+  color: var(--muted2);
+  line-height: 1.5;
+  font-size: 12.5px;
+}
+
+.modal-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-task-item {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.modal-task-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+  margin-top: 1px;
+}
+
+.concept-box {
+  background: rgba(123,104,238,0.06);
+  border: 1px solid rgba(123,104,238,0.18);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 12.5px;
+  color: var(--muted2);
+  line-height: 1.7;
+}
+
+.concept-box strong {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--p3);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.coach-box {
+  background: rgba(245,166,35,0.05);
+  border: 1px solid rgba(245,166,35,0.15);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 12.5px;
+  color: var(--muted2);
+  line-height: 1.7;
+}
+
+.coach-box strong {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--p2);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+/* ── TODAY BTN ── */
+.today-btn {
+  position: fixed;
+  bottom: 28px; right: 24px;
+  background: var(--p1);
+  color: #000;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  z-index: 50;
+  box-shadow: 0 4px 20px rgba(0,212,170,0.3);
+  transition: transform 0.2s;
+}
+.today-btn:hover { transform: scale(1.05); }
+
+/* PROGRESS BAR */
+.progress-wrap { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+.prog-outer { width:110px; height:3px; background:rgba(255,255,255,0.06); border-radius:2px; overflow:hidden; }
+.prog-inner { height:100%; background:linear-gradient(90deg,var(--p1),var(--p4)); border-radius:2px; transition:width 0.5s; }
+.prog-label { font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--muted); }
+
+@media (max-width:640px) {
+  .day-cell { min-height:75px; padding:5px 5px 6px; }
+  .day-topic { font-size:9px; }
+  .day-tasks { display:none; }
+  .time-tag { display:none; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="app-logo">
+      <div class="logo-main">ICT FOREX</div>
+      <div class="logo-sub">MASTERY CALENDAR · 2026</div>
+    </div>
+    <div class="model-badge">★ RECOMMENDED MODEL: SILVER BULLET</div>
+    <div class="session-info">
+      Study time: <span>20:00 – 22:00</span><br>
+      2 hrs/day · 5 days/wk
+    </div>
+    <div class="progress-wrap">
+      <div class="prog-outer"><div class="prog-inner" id="progBar" style="width:0%"></div></div>
+      <div class="prog-label" id="progLabel">0 / 255 days</div>
+    </div>
+  </div>
+  <div class="phase-pills">
+    <div class="phase-pill active" style="color:#fff;border-color:#444;background:rgba(255,255,255,0.04)" onclick="filterPhase('all',this)">ALL PHASES</div>
+    <div class="phase-pill" style="color:var(--p1);border-color:var(--p1);background:rgba(0,212,170,0.06)" onclick="filterPhase('p1',this)">📗 FOUNDATION</div>
+    <div class="phase-pill" style="color:var(--p2);border-color:var(--p2);background:rgba(245,166,35,0.06)" onclick="filterPhase('p2',this)">📙 MARKET STRUCTURE</div>
+    <div class="phase-pill" style="color:var(--p3);border-color:var(--p3);background:rgba(123,104,238,0.06)" onclick="filterPhase('p3',this)">📘 CONFLUENCE</div>
+    <div class="phase-pill" style="color:var(--p4);border-color:var(--p4);background:rgba(232,255,71,0.04)" onclick="filterPhase('p4',this)">📒 SILVER BULLET</div>
+    <div class="phase-pill" style="color:var(--p5);border-color:var(--p5);background:rgba(255,107,107,0.06)" onclick="filterPhase('p5',this)">📕 LIVE MASTERY</div>
+  </div>
+</header>
+
+<div class="legend-strip">
+  <div class="legend-item"><div class="leg-dot" style="background:var(--theory)"></div>THEORY</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--chart)"></div>CHART STUDY</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--practice)"></div>BACKTESTING</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--review)"></div>REVIEW/QUIZ</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--journal)"></div>TRADE JOURNAL</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--model)"></div>SILVER BULLET DRILL</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--rest)"></div>REST/REFLECT</div>
+</div>
+
+<!-- RECOMMENDED MODEL BANNER -->
+<div class="model-banner">
+  <div class="banner-icon">🎯</div>
+  <div class="banner-content">
+    <h2>YOUR ENTRY MODEL: THE SILVER BULLET</h2>
+    <p>After analyzing ICT's full curriculum, the <strong>Silver Bullet</strong> (ICT's own signature model) is the best fit for you. It trades in a <strong>specific 1-hour window</strong> (London: 03:00–04:00 / New York: 10:00–11:00 UTC) making it perfect for someone with a fixed schedule. It uses <strong>Fair Value Gaps (FVG) during a defined kill zone</strong> with clear rules — no ambiguity. It works on EURUSD, GBPUSD, and NAS100. It requires understanding of <strong>market structure + FVG + kill zones + liquidity</strong> — all built into this curriculum progressively.</p>
+    <div class="banner-tags">
+      <div class="banner-tag">KILL ZONE BASED</div>
+      <div class="banner-tag">FAIR VALUE GAP ENTRY</div>
+      <div class="banner-tag">EURUSD / GBPUSD / NAS100</div>
+      <div class="banner-tag">1–2 TRADES MAX PER DAY</div>
+      <div class="banner-tag">HIGH R:R RATIO</div>
+      <div class="banner-tag">SCHEDULE FRIENDLY</div>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="mainContent"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-top-bar" id="mTopBar"></div>
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <div class="modal-eyebrow" id="mEyebrow"></div>
+      <div class="modal-heading" id="mHeading"></div>
+      <div class="modal-type-row" id="mTypeRow"></div>
+
+      <div class="modal-schedule" id="mSchedule"></div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">TONIGHT'S LEARNING TASKS</div>
+        <div class="modal-tasks-list" id="mTasks"></div>
+      </div>
+
+      <div class="concept-box" id="mConcept"></div>
+      <div style="height:12px"></div>
+      <div class="coach-box" id="mCoach"></div>
+    </div>
+  </div>
+</div>
+
+<button class="today-btn" onclick="scrollToToday()">→ TODAY</button>
+
+<script>
+const TODAY = new Date(2026, 3, 20);
+
+// ── TYPES ──
+const T = {
+  THEORY:   { key:'theory',   label:'THEORY',           icon:'📖', color:'#4fc3f7', bg:'rgba(79,195,247,0.1)',  cls:'theory-day'   },
+  CHART:    { key:'chart',    label:'CHART STUDY',      icon:'📊', color:'#81c784', bg:'rgba(129,199,132,0.1)', cls:'chart-day'    },
+  PRACTICE: { key:'practice', label:'BACKTESTING',      icon:'🔬', color:'#ffb74d', bg:'rgba(255,183,77,0.1)',  cls:'practice-day' },
+  REVIEW:   { key:'review',   label:'REVIEW & QUIZ',    icon:'✅', color:'#ce93d8', bg:'rgba(206,147,216,0.1)', cls:'review-day'   },
+  JOURNAL:  { key:'journal',  label:'TRADE JOURNAL',    icon:'📝', color:'#f06292', bg:'rgba(240,98,146,0.1)',  cls:'journal-day'  },
+  MODEL:    { key:'model',    label:'SILVER BULLET',    icon:'🎯', color:'#e8ff47', bg:'rgba(232,255,71,0.08)', cls:'model-day'    },
+  REST:     { key:'rest',     label:'REST & REFLECT',   icon:'🌙', color:'#546e7a', bg:'rgba(84,110,122,0.1)',  cls:'rest-day-c'   },
+};
+
+// ── PHASES ──
+const PHASES = {
+  p1: { label:'PHASE 1 — FOUNDATION',         color:'#00d4aa' },
+  p2: { label:'PHASE 2 — MARKET STRUCTURE',   color:'#f5a623' },
+  p3: { label:'PHASE 3 — CONFLUENCE & FVG',   color:'#7b68ee' },
+  p4: { label:'PHASE 4 — SILVER BULLET DRILL',color:'#e8ff47' },
+  p5: { label:'PHASE 5 — LIVE MASTERY',       color:'#ff6b6b' },
+};
+
+function getPhase(w) {
+  if (w <= 8)  return { id:'p1', ...PHASES.p1 };
+  if (w <= 18) return { id:'p2', ...PHASES.p2 };
+  if (w <= 27) return { id:'p3', ...PHASES.p3 };
+  if (w <= 33) return { id:'p4', ...PHASES.p4 };
+  return              { id:'p5', ...PHASES.p5 };
+}
+
+// ── WEEK PLANS ──
+// Each week: 7 days [type, topic, shortTasks[], detailTasks[], concept, coach, schedule]
+// DOW 0=Mon … 6=Sun
+
+function getWeekPlan(w) {
+
+  // ══ PHASE 1: FOUNDATION (weeks 1-8) ══
+  if (w === 1) return [
+    [T.THEORY, 'What is ICT & Smart Money',
+      ['Who is ICT (Michael Huddleston)','Banks vs retail traders','Why retail loses'],
+      ['📖 Watch: ICT Core Content — "Who Manipulates Price?" (YouTube free)','🧠 Understand: Banks move markets, not indicators','📝 Write 5 notes in your journal about what surprised you','💭 Question to answer: What is the difference between smart money and retail money?'],
+      'ICT (Inner Circle Trader) is Michael Huddleston\'s methodology. The core idea: banks and institutions manipulate price to take retail liquidity before moving to real targets. Everything in ICT is about reading institutional footprints.',
+      'Night 1. Don\'t try to learn everything. Just understand ONE concept: you are not trading against the market — you are reading where banks are going. Write this on paper and put it on your wall.',
+      [['20:00–20:45','Watch ICT intro video — take notes on every new term you hear'],['20:45–21:30','Read about Smart Money Concept (SMC) basics online'],['21:30–22:00','Write your Day 1 journal entry — what do you know now that you didn\'t this morning?']]],
+
+    [T.THEORY, 'Timeframe Hierarchy & Top-Down Analysis',
+      ['HTF vs LTF timeframes','Monthly → Weekly → Daily → 4H → 1H → 15M','Top-down analysis flow'],
+      ['📖 Study: Monthly, Weekly, Daily = bias setting timeframes','📊 Open EURUSD on TradingView — observe each timeframe','🔍 Notice how Daily direction aligns (or not) with Monthly','📝 Write: what timeframe do you need to START your analysis on?'],
+      'ICT top-down: Always start from Monthly to set the macro bias. Then Weekly to confirm. Daily for entry direction. 4H/1H for structure. 15M/5M for precise entry. NEVER start from a low timeframe.',
+      'This is your most important lesson. 90% of losing traders only look at 1 timeframe. ICT always starts from the top. Build this habit from day 1.',
+      [['20:00–20:40','Study timeframe hierarchy — draw the pyramid in your notebook'],['20:40–21:20','Open TradingView free — go through EURUSD Monthly → 15M'],['21:20–22:00','Journal: describe the current EURUSD trend on each timeframe']]],
+
+    [T.THEORY, 'Candlestick Basics + Market Participants',
+      ['OHLC structure','Bullish vs bearish candles','Who is actually moving price?'],
+      ['📖 Study: Open, High, Low, Close on every candle','🕯️ Learn: what a large wick means (rejection)','💰 Understand: Market Makers, Banks, Hedge Funds, Retail','📝 Identify 5 key candles on EURUSD Daily chart tonight'],
+      'Every candle tells a story. The body = agreement zone. The wicks = rejection of price. Large upper wick = banks sold there. This is the language ICT speaks.',
+      'Don\'t skip basics. Many traders fail because they don\'t deeply understand what a candle means. Spend real time here.',
+      [['20:00–20:45','Study candlestick anatomy + market participants'],['20:45–21:30','Mark and label 10 candles on EURUSD chart explaining what each means'],['21:30–22:00','Journal: what do large wicks tell you about who was in control?']]],
+
+    [T.CHART, 'Reading Raw Price Action — No Indicators',
+      ['Remove all indicators','Read price as lines','Find swing highs/lows'],
+      ['📊 Open EURUSD Daily — DELETE all indicators','👁️ Look at pure price: identify clear swing highs and lows','📝 Mark 5 swing highs and 5 swing lows manually','🧠 Notice: does price seem to have "memory" at certain levels?'],
+      'ICT uses zero indicators. Price itself contains all the information. Indicators are lagging — they show what already happened. Raw price action shows what is happening.',
+      'This exercise feels uncomfortable if you\'re used to indicators. That\'s the point. Sit with raw price for 30+ minutes tonight. Your eyes will start to see patterns.',
+      [['20:00–20:15','Delete all indicators from your chart — clean slate'],['20:15–21:15','60 minutes of pure price action observation on EURUSD D1, H4, H1'],['21:15–22:00','Draw swing highs and lows, journal your observations']]],
+
+    [T.THEORY, 'Liquidity — The Core of ICT',
+      ['What is liquidity?','Buyside vs Sellside liquidity','Liquidity raids explained'],
+      ['📖 Study: Liquidity = where stop losses cluster','📊 Identify BSL (buyside) and SSL (sellside) on EURUSD H4','🎯 Understand: ICT says price GOES to liquidity before reversing','📝 Find 3 recent liquidity raids on the chart'],
+      'LIQUIDITY is the single most important ICT concept. Banks need liquidity to fill massive orders. They drive price to where retail stops are placed (above swing highs = BSL, below swing lows = SSL), grab the liquidity, then reverse. This is "the hunt."',
+      'When you understand liquidity, you will never see a stop loss hunt the same way. What looks like a fake breakout IS the trade. Banks need your stop loss to enter their position. It\'s not random.',
+      [['20:00–20:50','Deep study: liquidity theory — watch ICT video on "Liquidity Voids"'],['20:50–21:30','Mark BSL and SSL on EURUSD H4 chart going back 3 months'],['21:30–22:00','Journal: find 3 examples where price swept liquidity and reversed']]],
+
+    [T.CHART, 'Weekend Chart Review — Big Picture',
+      ['Monthly + Weekly bias','Mark key levels','Prepare next week watchlist'],
+      ['📊 Full top-down on EURUSD: Monthly → Weekly → Daily','🗺️ Mark all major BSL and SSL on Daily chart','📋 Write your bias: are we in a bullish or bearish environment?','📝 Create a watchlist: EURUSD, GBPUSD, NAS100'],
+      'Weekend study is critical in ICT. When markets are closed, you can study without time pressure. This is when professional traders do their deep work.',
+      'Don\'t skip weekend study. The traders who succeed spend Saturday and Sunday building context so Monday they know exactly what to look for.',
+      [['20:00–21:00','Full top-down analysis EURUSD + GBPUSD — write bias for each'],['21:00–21:40','Mark all key liquidity levels on H4 and Daily charts'],['21:40–22:00','Write weekly plan: what scenarios will you watch for?']]],
+
+    [T.REST, 'Weekly Rest & Consolidation',
+      ['Rest your mind','Review week 1 notes','Prepare mentally'],
+      ['🌙 No new content tonight — rest is learning','📓 Re-read your week 1 journal entries','💭 Reflect: what is the 1 concept that clicked the most?','🎯 Set clear intention for week 2'],
+      'Rest is part of learning. Your brain consolidates new information during rest. Forcing new content on day 7 reduces retention of everything learned in days 1-6.',
+      'Week 1 complete. You now understand: ICT philosophy, top-down analysis, liquidity, raw price action. This is more than most retail traders ever learn. Rest tonight.',
+      [['20:00–21:00','Review all week 1 notes slowly and add any missing insights'],['21:00–21:30','Draw a mind-map of everything you learned this week'],['21:30–22:00','Rest, reflect, prepare. No new content.']]],
+  ];
+
+  if (w === 2) return [
+    [T.THEORY, 'Market Structure — Bullish & Bearish',
+      ['Higher Highs / Higher Lows = bullish','Lower Highs / Lower Lows = bearish','Break of Structure (BOS)'],
+      ['📖 Study: HH/HL = uptrend, LH/LL = downtrend (ICT definition)','📊 Identify current structure on EURUSD D1 and H4','🔍 Find the most recent Break of Structure (BOS)','📝 Label structure: is it bullish, bearish, or ranging?'],
+      'Market Structure is the backbone of ICT analysis. A Break of Structure (BOS) confirms the trend continues. A Change of Character (CHoCH) signals a potential reversal. You MUST identify structure before any trade.',
+      'ICT is obsessed with structure. Never enter a trade without knowing: What is the HTF structure? What is the LTF structure? Are they aligned? Aligned structure = higher probability.',
+      [['20:00–20:50','Study: BOS vs CHoCH with examples — draw diagrams in notebook'],['20:50–21:30','Mark full market structure on EURUSD D1, H4, H1'],['21:30–22:00','Journal: current EURUSD structure at each timeframe']]],
+
+    [T.THEORY, 'Change of Character (CHoCH)',
+      ['CHoCH signals reversal','Difference BOS vs CHoCH','ICT structure shift'],
+      ['📖 Study: CHoCH = first opposite BOS after structural shift','📊 Find 3 CHoCH examples on EURUSD H4 chart history','🔍 Compare: where did BOS happen vs where CHoCH happened','📝 Understand: CHoCH = possible entry direction change'],
+      'A CHoCH happens when price breaks the LAST swing low in a bullish structure (or last swing high in bearish). It\'s the first signal that smart money is shifting direction. This is where ICT traders begin looking for reversal entries.',
+      'CHoCH is subtle. Many traders miss it. The key: in a bullish trend, the FIRST time price aggressively breaks below a swing low — that\'s your CHoCH. Watch for it — it sets up the Silver Bullet trade.',
+      [['20:00–20:45','Study CHoCH theory with diagrams'],['20:45–21:25','Find 5 CHoCH examples on EURUSD H4 looking back 6 months'],['21:25–22:00','Journal entry comparing 3 BOS vs 3 CHoCH you found']]],
+
+    [T.CHART, 'Order Blocks — Institutional Candles',
+      ['What is an Order Block (OB)?','Bullish OB vs Bearish OB','How to identify OBs'],
+      ['📖 Study: OB = last bearish candle before bullish BOS (bullish OB)','📊 Mark 5 bullish and 5 bearish order blocks on EURUSD H4','🔍 Notice: how often does price return to the OB zone?','📝 Understand: OBs are institutional footprints'],
+      'An Order Block is where banks placed their orders. Bullish OB = the last down-close candle before a significant upward move. When price returns to this zone, banks often defend it — giving you a high-probability entry zone.',
+      'Order Blocks look like "random support/resistance" to retail traders. To ICT traders, they are institutional fingerprints. Practice finding them every night — it becomes second nature in 2-3 weeks.',
+      [['20:00–20:50','Deep study: Order Block theory, bullish and bearish types'],['20:50–21:30','Mark order blocks on EURUSD H4 and H1 going back 2 months'],['21:30–22:00','Journal: how many times did price return to and react from your OBs?']]],
+
+    [T.THEORY, 'Fair Value Gaps (FVG) — Core of Silver Bullet',
+      ['What is a Fair Value Gap?','Bullish FVG vs Bearish FVG','FVG = imbalance in price'],
+      ['📖 Study: FVG = 3-candle pattern with a gap between C1 high and C3 low','📊 Find 5 FVGs on EURUSD H1 chart','🎯 IMPORTANT: FVG is the entry trigger for Silver Bullet','📝 Draw every FVG you find and label bullish/bearish'],
+      'A Fair Value Gap (FVG) = 3 consecutive candles where C1\'s high doesn\'t overlap C3\'s low (bullish) or C1\'s low doesn\'t overlap C3\'s high (bearish). It represents an imbalance — price moved too fast. Price often returns to "fill" this gap. THIS is your Silver Bullet entry.',
+      'FVG is the most important concept for your chosen model. Spend extra time tonight. Every Silver Bullet trade starts with a FVG forming during the kill zone window. Master this.',
+      [['20:00–21:00','Deep study: FVG theory — watch multiple explanations, draw diagrams'],['21:00–21:40','Find and mark every FVG on EURUSD H1 for last 2 weeks'],['21:40–22:00','Journal: describe what an FVG looks like in your own words']]],
+
+    [T.THEORY, 'Kill Zones — Time-Based Trading',
+      ['Asian / London / NY sessions','Kill Zone windows (exact times)','Silver Bullet kill zone times'],
+      ['📖 Study: Session times and their characteristics','⏰ Silver Bullet Kill Zones: London 03:00-04:00 UTC, NY 10:00-11:00 UTC','📊 Mark session separations on EURUSD H1','📝 Set phone alarm for your trade window (10:00-11:00 UTC = 17:00 KH time)'],
+      'Kill Zones are specific time windows where ICT models are valid. Outside these windows, ignore signals. The Silver Bullet is ONLY valid from 10:00-11:00 AM (NY) or 03:00-04:00 AM (London) UTC. In Cambodia time (UTC+7): NY kill zone = 17:00-18:00.',
+      'Your Silver Bullet fires at 17:00-18:00 Cambodia time — PERFECT for your schedule. Exercise done by then, dinner done, and you study 8-10pm. You can review your kill zone live or on replay after your session ends.',
+      [['20:00–20:40','Study all ICT kill zone times — convert to Cambodia time (UTC+7)'],['20:40–21:20','Mark session highs and lows on 2 weeks of EURUSD H1'],['21:20–22:00','Journal: how does price behave differently in London vs NY session?']]],
+
+    [T.CHART, 'Weekend Deep Dive — Structure + OB + FVG',
+      ['Combine structure + OB + FVG','Mark all three on clean chart','Find convergence zones'],
+      ['📊 Take a clean EURUSD H4 chart — no clutter','🏗️ First: mark full market structure (BOS, CHoCH)','📦 Then: mark Order Blocks at key levels','💨 Then: mark FVGs inside those OBs','🔍 Where all 3 overlap = premium confluence zone'],
+      'Tonight you combine everything: Structure sets direction. OB gives you the zone. FVG gives you the entry. This is the foundation of the Silver Bullet setup. When these align in the kill zone — that\'s the trade.',
+      'This is your first "putting it together" session. It will feel overwhelming. That\'s normal. Focus on finding ONE good setup where structure + OB + FVG all align. Just one.',
+      [['20:00–20:30','Review: structure, OB, FVG concepts quickly'],['20:30–21:20','Build a combined analysis on EURUSD H4 — mark all three elements'],['21:20–22:00','Screenshot the best confluence zone you found and explain it in journal']]],
+
+    [T.REST, 'Week 2 Rest & Review',
+      ['Consolidate structure knowledge','Review OB and FVG notes','Rest mind'],
+      ['🌙 Rest — no new content','📓 Review week 2 journal — do BOS, CHoCH, OB, FVG make sense?','💭 Quiz yourself: explain each concept without notes','📝 Identify your weakest concept — mark it for extra review'],
+      'After 2 weeks you understand: Market Structure, BOS, CHoCH, Order Blocks, Fair Value Gaps, Kill Zones. This is ICT\'s core vocabulary. Most people take 3-4 months to get here.',
+      'Week 2 complete ✓. If FVG is still unclear — don\'t panic. It will click during chart time in weeks 3-4. The "aha moment" always comes during screen time.',
+      [['20:00–21:00','Self-quiz on all week 1-2 concepts without notes'],['21:00–21:30','Re-read all journal entries from 2 weeks'],['21:30–22:00','Write a 1-page summary of ICT basics in your own words']]],
+  ];
+
+  if (w >= 3 && w <= 4) return [
+    [T.CHART, 'Liquidity Sweeps — Live Identification',
+      ['Find recent liquidity sweeps','Mark BSL and SSL','Predict next sweep target'],
+      ['📊 Open EURUSD H4 — mark ALL swing highs (BSL) and swing lows (SSL)','🔍 Find the last 5 times price swept above a swing high and reversed','📝 Notice the pattern: sweep → reversal is the ICT model','🎯 Mark where you think the NEXT sweep target will be'],
+      'Liquidity sweeps (also called "Stop Hunts") are ICT\'s bread and butter. Price moves to collect stops above swing highs (BSL) or below swing lows (SSL), then reverses sharply. Once you see this 100 times, you\'ll never be fooled by a false breakout again.',
+      'Your job this week: find 10 liquidity sweeps in historical data. Label each one. Note what happened AFTER the sweep. You\'re building pattern recognition in your brain.',
+      [['20:00–20:15','Quick review: what is BSL/SSL liquidity?'],['20:15–21:15','Mark every liquidity sweep on EURUSD H4 for past 3 months'],['21:15–22:00','Journal: what pattern do you notice after a liquidity sweep?']]],
+
+    [T.THEORY, 'Premium & Discount Zones',
+      ['ICT Fibonacci levels','Premium zone (sell)','Discount zone (buy)'],
+      ['📖 Study: ICT uses 50% Fibonacci level as equilibrium','📊 Draw Fib from last swing low to swing high on EURUSD','🎯 Above 50% = Premium (good to sell), Below 50% = Discount (good to buy)','📝 Mark premium/discount on H4 EURUSD right now'],
+      'ICT only buys in discount zones and sells in premium zones. This is non-negotiable. If price is in premium = only look for short setups. In discount = only look for long setups. Combined with HTF structure, this filters 70% of bad trades.',
+      'The Fibonacci 50% rule sounds simple but traders ignore it constantly. They buy at the top because of FOMO. Always ask: where is price relative to 50%? This single rule will improve your winrate significantly.',
+      [['20:00–20:40','Study premium/discount theory with Fibonacci application'],['20:40–21:20','Apply Fib 50% to 5 recent EURUSD swings — mark premium and discount'],['21:20–22:00','Journal: are you in premium or discount right now on EURUSD H4?']]],
+
+    [T.CHART, 'Order Flow — Reading Candles in Context',
+      ['How candles show order flow','Displacement candles','Aggressive vs weak moves'],
+      ['📊 Look for "displacement" candles — large, fast-moving candles with little wick','🔍 These show institutional order flow — where banks bought/sold aggressively','📝 Find 5 displacement moves on EURUSD H1 in the last month','💡 After displacement = price often retraces to FVG (your entry!)'],
+      'Displacement is a key ICT concept: a fast, impulsive move with large candles and minimal wicks = institutional flow. After displacement, price often retraces to the FVG created by that move. THAT retracement = your entry for Silver Bullet.',
+      'Watch for displacement + FVG + kill zone = Silver Bullet setup. You\'re now seeing the complete picture. Each piece connects.',
+      [['20:00–20:45','Study displacement candles and what they mean'],['20:45–21:25','Find 5 displacement moves on EURUSD H1 + mark the FVG they created'],['21:25–22:00','Journal: describe the "displacement → FVG retracement" pattern']]],
+
+    [T.PRACTICE, 'First Backtesting Session',
+      ['Use TradingView replay','Find 3 OB+FVG setups','No real money — just observe'],
+      ['🔬 Open TradingView — use the Replay function (bar replay)','⏮️ Go back 1 month on EURUSD H1','🔍 Replay forward, pausing at each kill zone (17:00-18:00 Cambodia)','📝 Did an FVG form during the kill zone? Mark it. What happened next?'],
+      'Backtesting on replay is how ICT traders build pattern recognition. You are programming your brain to recognize specific setups. TradingView\'s bar replay lets you simulate trading without risking money.',
+      'First backtesting session. Don\'t try to find perfect setups. Just observe. Watch price during the kill zone window. Notice if FVGs form. Notice if they get filled. Pattern recognition builds slowly but permanently.',
+      [['20:00–20:15','Set up TradingView Bar Replay on EURUSD H1'],['20:15–21:15','Replay 1 month of price — pause at every kill zone window'],['21:15–22:00','Journal: how many FVGs formed in kill zones? What happened after?']]],
+
+    [T.THEORY, 'Optimal Trade Entry (OTE) — Fibonacci Refinement',
+      ['OTE = 0.618-0.786 Fibonacci retracement','Ideal entry zone','Combine with FVG'],
+      ['📖 Study: ICT OTE = 61.8% to 78.6% Fibonacci retracement of a swing','📊 Draw OTE zones on 3 recent EURUSD H1 swings','🎯 Combine: FVG that sits within OTE = highest probability entry','📝 Find 2 historical setups where FVG + OTE aligned'],
+      'The OTE (Optimal Trade Entry) is ICT\'s Fibonacci-based entry refinement. You draw Fib from the swing low to swing high (for longs), and the OTE zone is 61.8-78.6% retracement. When an FVG sits inside this OTE zone = premium entry.',
+      'OTE + FVG alignment is the Silver Bullet\'s precision entry. You now have: Kill Zone (when) + FVG (what) + OTE (where exactly). The model is taking shape.',
+      [['20:00–20:45','Study OTE concept with Fibonacci application'],['20:45–21:25','Find 3 setups where FVG sits within OTE zone on EURUSD H1'],['21:25–22:00','Journal: draw a diagram of a perfect OTE+FVG setup']]],
+
+    [T.CHART, 'Weekend: Full Backtesting Session',
+      ['2 hours of chart replay','Find complete Silver Bullet setups','Score each setup'],
+      ['🔬 2-hour dedicated backtesting session','⏮️ Replay EURUSD H1 — past 2 months','📋 For each kill zone window: does a valid FVG form inside kill zone during correct structure?','📊 Score each: Structure ✓/✗, Kill Zone ✓/✗, FVG ✓/✗, OTE ✓/✗'],
+      'A full Silver Bullet setup requires: correct HTF structure → price in premium/discount → kill zone window → displacement → FVG forms → price retraces to FVG. When all boxes check = entry.',
+      'This weekend session is critical. Aim to find at least 5 complete Silver Bullet setups in historical data. Screenshot each one. This is your growing playbook.',
+      [['20:00–21:30','Bar replay on EURUSD H1 — systematically look for Silver Bullet setups'],['21:30–22:00','Document all valid setups found with screenshots and notes']]],
+
+    [T.REST, 'Weeks 3-4 Rest',
+      ['Rest + review','Self-quiz on all concepts','Prepare for Phase 2'],
+      ['🌙 Rest night','📓 Review: Structure, Liquidity, OB, FVG, OTE, Kill Zones, Premium/Discount','💭 Self-quiz: can you explain Silver Bullet setup rules without notes?','📝 Write: what is your current biggest knowledge gap?'],
+      'Weeks 3-4 completion: you now have the foundational vocabulary AND you\'ve started backtesting. Most students take 2-3 months to reach this point.',
+      'Phase 1 nearly complete. You understand ICT\'s core concepts. Phase 2 will go deeper into market structure manipulation and how banks actually engineer liquidity.',
+      [['20:00–20:45','Full concept review from memory — no notes'],['20:45–21:30','Re-read 4 weeks of journal'],['21:30–22:00','Write your understanding of the Silver Bullet setup in full']]],
+  ];
+
+  if (w >= 5 && w <= 8) return [
+    [T.THEORY, 'Inducement & Liquidity Engineering',
+      ['How banks engineer liquidity','Inducement traps for retail','Recognizing the trap'],
+      ['📖 Study: Inducement = banks create fake setups to trap retail traders','📊 Find 3 inducement examples: price forms what looks like a breakout then reverses','🎯 Retail sees breakout, enters long. Banks take the liquidity, price reverses.','📝 Journal: how does this change how you see "breakouts"?'],
+      'Inducement is when price forms a minor swing high/low to lure retail traders into entries before sweeping their stops. Banks need BOTH: 1) retail to enter, 2) their stops to be accessible. The inducement creates the liquidity.',
+      'After studying inducement, you will never enter a breakout the same way again. ICT says: never be the first to buy a breakout. Wait for the sweep and retest. The patient trader wins.',
+      [['20:00–20:50','Study inducement theory in depth'],['20:50–21:30','Find 5 inducement setups in EURUSD H4 historical data'],['21:30–22:00','Journal: compare inducement vs real breakout']]],
+
+    [T.CHART, 'Power of 3 (PO3) — Daily Manipulation',
+      ['Accumulation → Manipulation → Distribution','How daily candles are engineered','AMD model'],
+      ['📖 Study: ICT Power of 3 — every day has A (accumulate), M (manipulate), D (distribute)','📊 Look at yesterday\'s EURUSD H1 — find where price accumulated early, swept, then moved','🔍 The manipulation = the stop hunt / liquidity sweep','📝 Find PO3 on 5 recent trading days'],
+      'The Power of 3 (Accumulation, Manipulation, Distribution) explains how ICT believes daily candles are engineered. During Asian/early London = accumulation. London open = manipulation (stop hunt). NY session = distribution (real move). This is why Silver Bullet trades in the NY kill zone after London has swept liquidity.',
+      'PO3 is the "big picture" daily pattern. Once you see it, you\'ll recognize it every day. The Silver Bullet trades during the Distribution phase of PO3 — that\'s why it has such high probability.',
+      [['20:00–20:45','Study Power of 3 concept with visual examples'],['20:50–21:30','Apply PO3 to last 5 trading days on EURUSD H1'],['21:30–22:00','Journal: where is the Silver Bullet in the PO3 cycle?']]],
+
+    [T.PRACTICE, 'Backtesting + Silver Bullet Rules Document',
+      ['Create your Silver Bullet rulebook','Backtest 20 setups','Score systematically'],
+      ['📋 Write out Silver Bullet rules (your trading plan):','Rule 1: HTF structure must be bullish/bearish','Rule 2: Price in discount/premium','Rule 3: Kill zone 17:00-18:00 Cambodia','Rule 4: Displacement + FVG during kill zone','Rule 5: Enter on retracement into FVG at OTE','🔬 Backtest 20 setups against these exact rules'],
+      'A trading plan is not optional. ICT says: if you don\'t have rules, you\'re gambling. Tonight you write your first version of your Silver Bullet trading plan. It will evolve, but starting it is critical.',
+      'The rule document you write tonight will be refined 50 times over the coming months. That\'s correct. Every professional trader has a living document they refine. Start yours tonight.',
+      [['20:00–20:30','Write your Silver Bullet rules document in detail'],['20:30–21:30','Backtest 20 setups against your rules — mark pass/fail for each rule'],['21:30–22:00','Journal: what % of your 20 setups passed all rules?']]],
+
+    [T.REVIEW, 'Phase 1 Grand Review',
+      ['Quiz yourself on all Phase 1 concepts','Review 4 weeks of backtests','Identify gaps'],
+      ['✅ Self-quiz: explain without notes — Liquidity, Structure, BOS, CHoCH, OB, FVG, OTE, Kill Zone, PO3, Inducement','📊 Review all backtest screenshots from past 4 weeks','🔍 What is your hit rate on identifying valid Silver Bullet setups?','📝 Write: Phase 1 completion summary'],
+      'Phase 1 complete. You have covered all foundational ICT concepts. Phase 2 will go deep on market structure manipulation, smart money tool integration, and institutional order flow reading.',
+      'PHASE 1 COMPLETE ✓ You have done what takes most students 6-12 months in just 8 weeks. You are on track to be a profitable ICT trader by December.',
+      [['20:00–21:00','Full review session — quiz on all Phase 1 concepts'],['21:00–21:30','Review backtest journal and calculate your setup identification accuracy'],['21:30–22:00','Write Phase 1 completion report — what do you know? What\'s unclear?']]],
+
+    [T.CHART, 'Multi-Pair Analysis — GBPUSD & NAS100',
+      ['Apply ICT to GBPUSD','NAS100 characteristics','Compare structure'],
+      ['📊 Open GBPUSD — repeat full top-down analysis (Daily → H1)','📊 Open NAS100 — note: higher volatility, bigger FVGs','🔍 Compare: are EURUSD and GBPUSD in same direction? (they often correlate)','📝 When both point same direction = higher confidence for Silver Bullet'],
+      'Silver Bullet works on EURUSD, GBPUSD, and NAS100. Correlated pairs confirming each other adds confluence. If EURUSD and GBPUSD both show bullish structure and price is in discount = high confidence long Silver Bullet setup.',
+      'Multi-pair analysis is what separates intermediate from advanced ICT traders. When multiple pairs confirm the same bias, you have institutional-grade confluence.',
+      [['20:00–20:50','Full top-down analysis on GBPUSD and NAS100'],['20:50–21:25','Compare all 3 pairs — are they confirming the same direction?'],['21:25–22:00','Journal: multi-pair confluence analysis']]],
+
+    [T.PRACTICE, 'Intensive Backtest Week',
+      ['30 more Silver Bullet setups','Build statistical sample','Track accuracy'],
+      ['🔬 30 backtest setups this week target','📊 Use TradingView replay on EURUSD + GBPUSD H1','📋 Track: valid setup? Entry zone hit? SL hit? TP hit?','📈 Start calculating: win rate, risk/reward, expected value'],
+      'By completing 50+ backtested setups, you will have statistical evidence of whether the Silver Bullet works for you. ICT says 100 backtests before trading real money. You\'re on your way.',
+      'Backtesting is boring to many people. But it\'s the difference between knowing the rules and actually being able to execute them. Push through the monotony — it builds unconscious competence.',
+      [['20:00–21:30','Bar replay backtesting — minimum 5 setups per session'],['21:30–22:00','Update your backtest tracker with win/loss stats']]],
+
+    [T.REST, 'Phase 1 Final Rest',
+      ['Phase 1 complete','Deep review','Celebrate progress'],
+      ['🌙 Rest and celebrate Phase 1 completion 🎉','📓 Read ALL journal entries from Phase 1','💭 What is the Silver Bullet? Can you explain it in 2 minutes?','🎯 Set Phase 2 intention: go deeper into institutional manipulation'],
+      'PHASE 1 COMPLETE. 8 weeks of daily study. Most retail traders never go this deep. You have a real foundation now.',
+      'You are now ahead of 95% of retail traders who trade Forex without understanding market structure, liquidity, or institutional behavior. Keep going.',
+      [['20:00–21:00','Celebratory review of all Phase 1 material'],['21:00–21:30','Write: your ICT knowledge before vs after Phase 1'],['21:30–22:00','Rest, reflect, prepare for Phase 2 tomorrow']]],
+  ];
+
+  // PHASE 2: MARKET STRUCTURE DEEP DIVE (weeks 9-18)
+  if (w >= 9 && w <= 13) return [
+    [T.THEORY, 'Institutional Order Flow — Deep Study',
+      ['How banks place orders','Iceberg orders concept','Order flow vs price action'],
+      ['📖 Study: Banks cannot enter 1 large position — they accumulate in zones','🔍 Order Blocks = evidence of institutional accumulation','📊 Study 10 OBs on EURUSD H4 — notice they are always the LAST opposing candle before major move','📝 Understand: price ALWAYS returns to institutional order blocks to offer institutional traders fill'],
+      'Institutions trade in billions — they cannot buy/sell in one click. They accumulate over time in a zone. That zone becomes the Order Block. When price returns to it, institutions defend their position, causing price to bounce.',
+      'Phase 2 goes deeper. You\'re no longer learning concepts — you\'re understanding WHY price behaves the way it does. Every move has an institutional reason.',
+      [['20:00–20:50','Deep institutional order flow theory'],['20:50–21:25','Study 10 OBs on EURUSD — trace each one back to an institutional reason'],['21:25–22:00','Journal: institutional perspective on last week\'s EURUSD price action']]],
+
+    [T.CHART, 'Market Structure Mastery — HTF Confluence',
+      ['HTF and LTF structure alignment','Finding the narrative','Multi-timeframe confluence'],
+      ['📊 Open EURUSD: Monthly bias → Weekly confirmation → Daily entry direction → H4 structure → H1 execution','🔍 At each timeframe: mark BOS and CHoCH','📝 The "narrative": what story is price telling across all timeframes?','🎯 When HTF structure aligns with LTF structure = Silver Bullet is valid'],
+      'HTF confluence is what makes a Silver Bullet setup VALID or INVALID. If the Daily and H4 are both bullish, and H1 shows a CHoCH into bullish, and you\'re in the kill zone with an FVG — that\'s a 5-star setup.',
+      'Spend 30+ minutes just reading market structure tonight without looking for entries. Just read. Building the habit of seeing structure first transforms your trading.',
+      [['20:00–21:00','Full multi-timeframe structure analysis: Monthly → H1 on EURUSD + GBPUSD'],['21:00–21:30','Mark the narrative — write the story price is telling'],['21:30–22:00','Journal: is the narrative bullish or bearish? Why?']]],
+
+    [T.PRACTICE, 'Backtest Marathon — 40 More Setups',
+      ['40 Silver Bullet backtests','Refine entry rules','Track statistics'],
+      ['🔬 Target: 40 backtested setups this week','📊 EURUSD + GBPUSD H1 replay','📋 New metric: write the reason you took each trade (which rules aligned)','📈 Running total should be near 60-70 setups now'],
+      'At 50-70 backtested setups, most traders begin seeing their first profitable patterns. Your win rate will start to appear in the data. This is exciting territory.',
+      'By the end of Phase 2, you should have 100+ backtested Silver Bullet setups. At that point, you will have more knowledge about this model than 99% of retail traders.',
+      [['20:00–21:30','Intensive backtesting session — aim for 10 setups per night this week'],['21:30–22:00','Update statistics, journal observations, refine rules if needed']]],
+
+    [T.THEORY, 'Time & Price Theory — ICT Seasonality',
+      ['ICT quarterly theory','Monthly delivery','Weekly delivery'],
+      ['📖 Study: ICT believes price has quarterly (Q1-Q4) delivery patterns','📊 Mark the Q2 (April-June) profile on EURUSD: what is the seasonal tendency?','🔍 ICT: Q2 often sees reversal of Q1 direction','📝 Understand: time is as important as price in ICT'],
+      'ICT\'s time-based analysis: Quarterly Shifts (Q1 rally → Q2 reversal tendency), Monthly profiles, Weekly profiles. This gives a "calendar edge" — certain times of year tend to produce certain price behaviors.',
+      'Time and price together is the full ICT picture. You now have: WHERE to trade (structure+liquidity), WHAT to trade (FVG), WHEN to trade (kill zone + seasonality). The framework is nearly complete.',
+      [['20:00–20:50','Study quarterly and monthly delivery theory'],['20:50–21:30','Apply quarterly theory to current EURUSD: what is Q2 expected to do?'],['21:30–22:00','Journal: does current price action confirm or deny quarterly theory?']]],
+
+    [T.MODEL, 'Silver Bullet Deep Drill',
+      ['Review all Silver Bullet rules','Advanced entry refinement','Demo trade setup'],
+      ['🎯 Silver Bullet checklist review: 1) HTF Bullish/Bearish 2) Premium/Discount 3) Kill Zone 4) Displacement 5) FVG 6) OTE entry','📊 Find the best Silver Bullet setup from this week\'s live charts','📋 Write a trade plan for it: entry, stop loss, take profit, risk/reward','🎯 Paper trade it (no real money) and track the result'],
+      'Silver Bullet deep drill: you are now paper trading the model. Paper trading isn\'t "fake" — it trains your execution habits, your patience, and your rule adherence. These habits transfer directly to real money trading.',
+      'Paper trading is where you find out if you can actually FOLLOW your rules — not just know them. Most traders discover they break rules even on paper. Fix this now before real money.',
+      [['20:00–20:30','Full Silver Bullet checklist review'],['20:30–21:15','Find and plan ONE Silver Bullet setup from this week\'s chart'],['21:15–22:00','Paper trade it — record entry, SL, TP, and outcome in detail']]],
+
+    [T.CHART, 'Weekend: Live Chart Analysis + Paper Trade Log',
+      ['Analyze live EURUSD','Set up paper trade journal','Prepare next week'],
+      ['📊 Full top-down on EURUSD + GBPUSD + NAS100','📋 Write full weekly analysis: bias, key levels, Silver Bullet zones to watch','🗒️ Set up a dedicated Paper Trade Journal (spreadsheet or notebook)','🎯 Write: what setups will you be watching Monday-Friday?'],
+      'Weekly preparation is what separates consistent traders from reactive ones. Knowing your bias, key levels, and entry zones BEFORE the week starts means you execute with calm instead of scrambling.',
+      'Professional traders spend 60% of their time preparing and only 40% executing. Most retail traders do the opposite. Change this pattern now.',
+      [['20:00–21:00','Full weekly analysis — document everything'],['21:00–21:30','Set up paper trade log if not done yet'],['21:30–22:00','Write next week trade plan with specific scenarios to watch']]],
+
+    [T.REST, 'Phase 2 Mid Rest',
+      ['Rest','Review Phase 2 progress','Deep consolidation'],
+      ['🌙 Rest — let your brain consolidate','📓 Review Phase 2 journal entries','💭 Can you explain institutional order flow in your own words?','📊 How many backtests completed total? What is your current win rate?'],
+      'Midway through Phase 2. At this point, you should begin to feel the difference between seeing charts and READING charts. That cognitive shift is the mark of a developing ICT trader.',
+      'If things feel overwhelming — that\'s normal. ICT is a complete methodology, not a simple indicator. Trust the curriculum. By Phase 4, the fog will lift completely.',
+      [['20:00–21:00','Review and consolidation'],['21:00–21:30','Count and review all backtests to date — calculate win rate, average R:R'],['21:30–22:00','Rest and reflect']]],
+  ];
+
+  if (w >= 14 && w <= 18) return [
+    [T.THEORY, 'Advanced Liquidity — Sell-Side & Buy-Side Engineering',
+      ['Equal highs/lows as liquidity','Trendline liquidity','ICT turtle soup'],
+      ['📖 Study: Equal highs = buy side liquidity (BSL). Equal lows = sell side liquidity (SSL)','📊 Find 5 equal highs and 5 equal lows on EURUSD H4','🐢 Study ICT Turtle Soup: price sweeps a 20-day high/low then reverses','📝 Connect: sweep + reversal = Silver Bullet setup opportunity'],
+      'Equal highs and lows are among the cleanest liquidity targets in ICT. Banks know retail traders see these as "strong resistance/support." Banks drive price through them to take stops, then reverse. They are perfect Silver Bullet setup conditions.',
+      'When you see equal highs building up on H1 during the kill zone, your attention should spike. Price will likely sweep them and then if an FVG forms during the sweep — perfect Silver Bullet entry.',
+      [['20:00–20:45','Study equal highs/lows, turtle soup concept'],['20:45–21:25','Find 10 examples of equal high/low sweeps on EURUSD H4'],['21:25–22:00','Journal: connect equal high sweep to Silver Bullet FVG entry']]],
+
+    [T.PRACTICE, 'Paper Trading Week — 5 Live Paper Trades',
+      ['Take 5 real-time paper trades','Follow rules exactly','Track in journal'],
+      ['📋 Paper trade only Silver Bullet setups during 17:00-18:00 Cambodia time','📊 BEFORE the kill zone: write your plan (bias, level, what you\'re looking for)','🎯 DURING kill zone: is your setup forming? Does it meet ALL rules?','📝 AFTER: record the trade with screenshot, entry, result, emotions'],
+      'Real-time paper trading is harder than backtesting because of psychological pressure. You will want to enter trades that don\'t fully qualify. You will second-guess yourself. This is the training.',
+      'The discipline to wait for A+ setups and ignore B- setups is what separates consistently profitable traders. Every time you skip a B- setup, you are building the most valuable trading habit.',
+      [['20:00–20:30','Pre-kill zone analysis and trade planning'],['20:30–21:00','(Note: kill zone was at 17-18, so review it now) — analyze what happened'],['21:00–22:00','Journal the trade in full: plan, execution, result, emotional state']]],
+
+    [T.REVIEW, 'Phase 2 Comprehensive Review',
+      ['Quiz all Phase 2 concepts','Review paper trade stats','Identify weaknesses'],
+      ['✅ Quiz: Institutional Order Flow, PO3, Inducement, Equal H/L, Turtle Soup, Quarterly Theory','📊 Review all paper trades: win rate? following rules? emotional reactions?','🔍 Identify: which rule do you break most often?','📝 Write Phase 2 completion report'],
+      'Phase 2 complete. You now have advanced understanding of WHY price moves the way it does — not just what patterns exist. This is institutional-level thinking.',
+      'PHASE 2 COMPLETE ✓. Phase 3 will focus entirely on confluence — layering multiple ICT concepts to find only the highest-probability Silver Bullet setups.',
+      [['20:00–21:00','Full Phase 2 review quiz'],['21:00–21:30','Paper trade statistics analysis'],['21:30–22:00','Phase 2 completion journal entry + set Phase 3 intention']]],
+
+    [T.CHART, 'Advanced HTF Reading — Institutional Narrative',
+      ['Reading HTF for weekly narrative','Institutional intent study','Price delivery sequence'],
+      ['📊 Open EURUSD Monthly and Weekly — what is the big picture narrative?','📝 Write: "Institutions are currently..." (describe their likely intent based on structure)','🔍 Where is the nearest HTF liquidity target? What is the path to get there?','📊 This becomes your "trade with the flow" compass'],
+      'The institutional narrative is the highest level of ICT analysis. You\'re not looking at candles — you\'re reading the intent of billion-dollar players. Where do they need to go? What liquidity do they need to take? Your Silver Bullet entry aligns with their direction.',
+      'When your Silver Bullet entry aligns with the HTF institutional narrative, your win rate increases dramatically. This is the difference between a 60% and a 75% win rate.',
+      [['20:00–21:00','Monthly + Weekly narrative analysis — write full institutional intent'],['21:00–21:30','Mark the next likely liquidity targets for institutions'],['21:30–22:00','How does the narrative support or reject your current Silver Bullet bias?']]],
+
+    [T.MODEL, 'Silver Bullet — Advanced Refinement',
+      ['Review 80+ backtest setups','Find YOUR best variant','Refine personal rules'],
+      ['📊 Review ALL your backtested Silver Bullet setups','🔍 Which setups had the highest win rate? Which had worst?','📋 Identify your personal edge: What specific conditions make YOUR Silver Bullet most accurate?','📝 Write refined personal Silver Bullet rules — Version 2.0'],
+      'Trading rules are personal. ICT\'s Silver Bullet is a framework — YOUR version will be refined based on your backtesting data. Some traders find it works best on EURUSD only. Some only in the NY kill zone. Your data tells you.',
+      'Personal rule refinement is what separates a student trading someone else\'s system from a trader with their own edge. By now your data is speaking to you. Listen to it.',
+      [['20:00–20:45','Analyze all backtest data — look for patterns in your winning trades'],['20:45–21:25','Write Silver Bullet Rules Version 2.0 based on your data'],['21:25–22:00','Journal: what is YOUR specific Silver Bullet edge?']]],
+
+    [T.PRACTICE, 'Phase 2 Finale — 20 Paper Trades',
+      ['Complete 20 paper trade log','Calculate full statistics','Set Phase 3 targets'],
+      ['📋 Review all paper trades to date (should be 10-20 by now)','📈 Calculate: Win Rate %, Average Win ($R), Average Loss ($R), Expectancy','🎯 Target for Phase 3: 65%+ win rate with minimum 1.5R average win','📊 If below 65%, which specific rule is most often breaking?'],
+      'At 20+ paper trades, you have a real data set. Anything less is not statistically significant. Aim for 50 paper trades before any real money. Phase 3 will get you there.',
+      'PHASE 2 FINALE ✓ If your win rate is 50-65% — you are normal for this stage. Phase 3\'s confluences will push you above 65%. Keep going.',
+      [['20:00–21:00','Full paper trade statistics review'],['21:00–21:30','Write trade plan refinements based on data'],['21:30–22:00','Phase 2 complete — rest and prepare for Phase 3']]],
+
+    [T.REST, 'Phase 2 Complete — Rest',
+      ['Full rest','Celebrate milestone','Prepare for Phase 3'],
+      ['🌙 Full rest 🎉','📓 Review entire journey: Phase 1 + Phase 2 journal entries','💭 How different does EURUSD look now vs April 20?','🎯 Phase 3 intention: pure confluence mastery and Silver Bullet execution excellence'],
+      'PHASE 2 COMPLETE. You have now gone deeper into Forex market mechanics than 98% of retail traders ever will. The ICT methodology is now in your DNA.',
+      'Most people who get to Phase 2 complete will become consistently profitable traders. You are in rare company. Keep this momentum.',
+      [['20:00–21:00','Celebrate Phase 2 — review your transformation'],['21:00–21:30','Rest your mind'],['21:30–22:00','Write your commitment for Phase 3']]],
+  ];
+
+  // PHASE 3: CONFLUENCE & EXECUTION (weeks 19-27)
+  if (w >= 19 && w <= 27) return [
+    [T.MODEL, 'Silver Bullet — Full Confluence Checklist',
+      ['7-point Silver Bullet checklist','A+ vs B setup grading','Only A+ setups'],
+      ['📋 FINAL Silver Bullet checklist (7 points):','1. HTF Bias (D1 + H4 structure)','2. Price in correct Premium/Discount','3. Liquidity recently swept (BSL or SSL)','4. Kill Zone window active','5. Displacement candle formed','6. FVG created during displacement','7. OTE retracement into FVG','🎯 All 7 = A+ setup. 6 = consider. 5 or less = SKIP'],
+      'The full 7-point checklist is your Silver Bullet in final form. You only need 1-2 trades per week that meet all 7. ICT himself says: the best traders take 2-5 trades per month.',
+      'Fewer, higher quality trades = more profit. This feels counterintuitive but it\'s mathematically proven. 3 A+ trades at 3R wins beats 20 B- trades any day.',
+      [['20:00–20:40','Build and memorize the 7-point Silver Bullet checklist'],['20:40–21:20','Grade 10 historical setups with the new 7-point system'],['21:20–22:00','Journal: how many A+ setups did you find vs B setups?']]],
+
+    [T.PRACTICE, 'Intensive Paper Trading — 30 More Setups',
+      ['30 paper trades this block','Track all 7 checkboxes','A+ setups only'],
+      ['🔬 Paper trade 30 more setups over this phase','📋 Each trade must have 7-point checklist completed','📊 Track which of the 7 points most often fails (that\'s your improvement area)','🎯 Target: 70%+ win rate on paper'],
+      'Phase 3 paper trading is near-real experience. You have the knowledge. The question now is: can you execute with discipline? Discipline, not knowledge, is the final separator.',
+      'If you\'re at 70%+ paper win rate with 1.5R+ average win, you have a genuinely profitable system. The only step left is managing psychology when real money is involved.',
+      [['20:00–21:15','Paper trading session — review kill zone replay or plan next day'],['21:15–22:00','Journal: 7-point checklist result for today\'s setup opportunity']]],
+
+    [T.CHART, 'Advanced Confluence — ICT Concepts Stack',
+      ['OB + FVG + OTE + Liquidity = confluence','Stacking concepts for confidence','Finding 5-star setups'],
+      ['📊 On EURUSD H1, find one zone where: OB + FVG + OTE + recent liquidity sweep + kill zone ALL align','🎯 This 5-star zone is where institutions are operating','📝 How often does this level of confluence appear?','💡 Rare = that\'s the point. Wait for it.'],
+      'Stacked confluence is the holy grail of ICT trading. When an Order Block, Fair Value Gap, OTE zone, and post-liquidity-sweep setup all align in the kill zone — this is a near-certain trade. These setups are rare (maybe 1-2 per week). They are worth waiting for.',
+      'ICT himself says: "I wait all week for one perfect setup. Then I take it. That\'s it." The discipline to wait is what makes him exceptional. Build this patience muscle.',
+      [['20:00–21:00','Confluence stacking exercise — find best zone on EURUSD H1'],['21:00–21:30','Grade it with 7-point checklist + note any extra confluences'],['21:30–22:00','Journal: describe the setup in full as if explaining to another trader']]],
+
+    [T.REVIEW, 'Mid Phase 3 Review — Statistics Deep Dive',
+      ['Total backtest + paper trade stats','Win rate, expectancy, drawdown','Calibrate position sizing'],
+      ['📈 Compile FULL statistics: all backtests + all paper trades','📊 Calculate: Win Rate, Average Win (R), Average Loss (R), Expectancy per trade','📉 Calculate max drawdown in R','💰 If win rate 65%+ and expectancy 0.5R+ = ready for small live account'],
+      'Expectancy = (Win Rate × Avg Win) - (Loss Rate × Avg Loss). Positive expectancy = profitable system. If your expectancy is positive after 80+ trades, your system works. The only variable left is your psychology.',
+      'Trading psychology: when real money is at risk, everything you practiced on paper gets harder. Accept this. Start with the smallest live account possible (100-200 USD) to test your discipline.',
+      [['20:00–21:00','Full statistics calculation and analysis'],['21:00–21:30','Write: "My system stats" — be brutally honest'],['21:30–22:00','Decision: ready for micro live account? If yes, plan the approach']]],
+
+    [T.MODEL, 'Silver Bullet — Psychological Mastery',
+      ['Trading psychology basics','Fear and greed in trading','ICT mindset principles'],
+      ['📖 Study: ICT\'s "The Mentorship" mindset content','🧠 Topics: FOMO, revenge trading, moving stops, not taking valid setups','📝 Write: your personal psychological weaknesses in trading (be honest)','💭 ICT says: the market will show you who you really are — are you ready?'],
+      'Trading psychology is where most profitable system owners still fail. The system is perfect; the human is not. ICT has said: "The system works. You need to work on yourself." This is the hardest but most important phase.',
+      'Write down your psychological weaknesses honestly. Mine them. Then create rules to counter them. Example: "I tend to enter before the FVG fills" → rule: "I only enter when price is literally inside the FVG."',
+      [['20:00–20:50','Study ICT trading psychology content'],['20:50–21:20','Write your personal psychology trading weaknesses + rules to counter each'],['21:20–22:00','Journal: describe the hardest psychological moment in your paper trading']]],
+
+    [T.PRACTICE, 'Phase 3 Final Paper Trade Block',
+      ['Complete 50-trade mark','Final statistics','Go/no-go for live trading'],
+      ['📊 Complete your 50th paper trade (if not yet there, prioritize this week)','📈 Final statistics: win rate, expectancy, consistency score (are results similar week to week?)','🎯 Go criteria for live trading: 65%+ win rate, positive expectancy, consistent results','📋 Write: your live trading account plan (starting size, risk per trade, drawdown limit)'],
+      'At 50+ paper trades with 65%+ win rate and positive expectancy, you have a provably profitable system. This is rare. Most traders never have this. You do.',
+      'Phase 3 target: 50 clean paper trades with positive expectancy. If you\'re there — you are ready for a small live account. If not — run another 20 paper trades. Never rush real money.',
+      [['20:00–21:00','Final paper trade statistics compilation'],['21:00–21:30','Write live trading plan: account size, risk per trade (1-2%), max weekly drawdown'],['21:30–22:00','Phase 3 complete — celebrate and prepare for Phase 4']]],
+
+    [T.REST, 'Phase 3 Complete — Rest & Transition',
+      ['Rest','Celebrate major milestone','Prepare for live trading phase'],
+      ['🌙 Rest — you have earned it 🏆','📓 Review ALL journal entries from April to now','💭 Appreciate how much you know now compared to April 20','🎯 Phase 4 intention: execute Silver Bullet on live account with discipline'],
+      'PHASE 3 COMPLETE ✓ You now have: Full ICT knowledge, 50+ paper trades, positive expectancy, a personal trading plan. You are ready for Phase 4 — real execution.',
+      'Most traders never make it here because they give up in Phase 1 or 2. You didn\'t. That discipline will make you a successful trader.',
+      [['20:00–21:00','Full journey reflection — journal the entire process'],['21:00–21:30','Rest and celebrate'],['21:30–22:00','Set clear Phase 4 goals: profit target, discipline goals, learning goals']]],
+  ];
+
+  // PHASE 4: SILVER BULLET LIVE EXECUTION (weeks 28-33)
+  if (w >= 28 && w <= 33) return [
+    [T.MODEL, 'Live Account Setup + First Live Silver Bullet',
+      ['Open prop firm or $100 live account','Micro lot sizing','First live trade log'],
+      ['💰 Open smallest possible live account (FTMO challenge or $100-200 retail)','📊 Risk: 0.5% per trade maximum to start','🎯 Execute ONLY A+ Silver Bullet setups — no exceptions','📝 Journal every live trade: plan, execution, result, emotions (emotions are new!)'],
+      'The transition to live trading. Everything you know will feel different with real money. The 7-point checklist becomes your lifeline. Stick to it. The model works — let it work.',
+      'First live trade rule: if it doesn\'t perfectly match all 7 points, DO NOT TAKE IT. You will want to enter bad setups to "feel like a trader." Resist this. Your model is your edge.',
+      [['20:00–20:30','Review Silver Bullet checklist + trading plan before any trade'],['20:30–21:15','Analyze today\'s kill zone on chart — did a valid setup form?'],['21:15–22:00','Full live trade journal entry: emotions, discipline rating, result']]],
+
+    [T.JOURNAL, 'Daily Trade Journaling — Discipline Tracking',
+      ['Journal every session','Rate your discipline','Identify pattern breakdowns'],
+      ['📝 Mandatory daily trading journal format:','1. Pre-market bias (what is HTF saying?)','2. Kill zone analysis (what happened 17-18?)','3. Did a Silver Bullet setup form? (yes/no)','4. Did you take it? (yes/no — and WHY if no)','5. Result in R','6. Emotional state (1-10 discipline rating)'],
+      'The trading journal is your most powerful tool. It reveals patterns you don\'t consciously see. After 20 live trade journal entries, you will know exactly what behavioral patterns hurt your trading.',
+      'Rate your discipline 1-10 after every session. If you score below 7, write exactly what happened. Over time, your low-discipline sessions will decrease as you build self-awareness.',
+      [['20:00–20:20','Pre-trade analysis (bias, levels, expectation)'],['20:20–21:00','Kill zone review and trade journaling'],['21:00–22:00','Journal entry + discipline reflection + next day preparation']]],
+
+    [T.MODEL, 'Silver Bullet — Advanced Execution Refinement',
+      ['Refine SL placement','TP targets and partials','Running winners'],
+      ['📖 Study: ICT stop loss placement — always beyond the swing point that invalidates the trade','📊 TP study: ICT uses liquidity pools as take profit targets (BSL/SSL on HTF)','🎯 Partial profits: ICT often takes 50% at 1R and runs 50% to higher target','📝 Update your trading plan with refined SL/TP rules'],
+      'SL and TP placement is where most execution-stage traders lose edge. ICT rule: SL must be above the swing high that created the FVG (for short) — not arbitrarily tight. TP should target the next liquidity pool.',
+      'Running winners is psychologically the hardest skill. The urge to close at 1R is overwhelming. But the model\'s true R:R comes from running to 2-3R. Practice sitting in winning trades.',
+      [['20:00–20:50','Study advanced SL/TP placement with ICT examples'],['20:50–21:25','Review your last 10 trades — were SL/TP placements optimal?'],['21:25–22:00','Update trading plan V3.0 with refined execution rules']]],
+
+    [T.REVIEW, 'Live Trading Stats Review — Weekly',
+      ['Weekly P&L in R','Discipline score average','What to improve'],
+      ['📈 Weekly review: how many setups formed? Taken? Win rate? Average R?','🧠 Average discipline score this week?','🔍 Most common mistake this week?','📋 Write one specific improvement for next week (just ONE — not ten)'],
+      'Weekly reviews keep you accountable and progressing. The best traders I know all say the weekly review is their #1 growth tool. It forces honest self-examination.',
+      'One improvement at a time. The temptation is to try to fix everything at once. This creates overwhelm. Pick ONE thing to improve next week. Master it. Then pick the next.',
+      [['20:00–21:00','Weekly statistics review — honest and detailed'],['21:00–21:30','Write single most important improvement for next week'],['21:30–22:00','Journal: emotional reflection on this week\'s trading']]],
+
+    [T.MODEL, 'Prop Firm Challenge Preparation',
+      ['FTMO or similar rules','Risk management plan','Challenge timeline'],
+      ['📖 Study: FTMO challenge rules (5% max daily loss, 10% max total loss, profit target 10%)','📊 With your current win rate and R:R, how many trades to pass the challenge?','📋 Write: Challenge Trading Plan — more conservative risk (0.5% per trade)','🎯 Silver Bullet on prop firm = unlimited upside with limited personal risk'],
+      'Once you have 3 consistent profitable months on a small live account, consider a prop firm challenge (FTMO, MyForexFunds, etc.). They give you 100K USD to trade with, you keep 80% of profits. This is the professional trader path.',
+      'A prop firm is the goal. You trade their money, keep 80% of profits. With a 65% win rate and 1.5R average on a $100K account, you can earn $2,000-5,000/month. This is achievable. Plan for it now.',
+      [['20:00–20:45','Study FTMO challenge rules in detail'],['20:45–21:25','Write a prop firm trading plan based on your current statistics'],['21:25–22:00','Journal: realistic timeline to prop firm challenge']]],
+
+    [T.REST, 'Phase 4 Mid Rest — Recalibrate',
+      ['Rest','Mid live trading review','Emotional reset'],
+      ['🌙 Full rest tonight','📓 Review all live trade journal entries','💭 How is real-money trading different from paper trading?','🎯 What is your biggest psychological challenge in live trading?'],
+      'Live trading reveals everything paper trading hides. The emotions are real, the doubts are real, the temptations are real. This rest night is for honest self-reflection — not criticism, but awareness.',
+      'Every professional trader went through this emotional learning curve. The difference between those who made it and those who didn\'t: the successful ones journaled, reflected, and kept going.',
+      [['20:00–21:00','Emotional and psychological review of live trading experience'],['21:00–21:30','Write what surprised you about live trading vs paper trading'],['21:30–22:00','Rest, reset, recommit']]],
+
+    [T.REST, 'Phase 4 Final Rest',
+      ['Phase 4 complete','Statistics review','Prepare for mastery phase'],
+      ['🎉 Phase 4 complete','📊 Compile all live trading statistics: win rate, expectancy, consistency','💭 Are you profitable? Consistently? Over 6+ weeks?','🎯 Phase 5 intention: mastery, scaling, prop firm'],
+      'PHASE 4 COMPLETE. If you\'ve been consistently profitable over 6 weeks of live trading — you are a real trader. That is the achievement. The title "profitable trader" now belongs to you.',
+      'You started April 20 not knowing what an FVG was. You now execute institutional-grade Silver Bullet trades profitably. This is a complete transformation.',
+      [['20:00–21:00','Full live trading phase review'],['21:00–21:30','Celebrate and acknowledge the milestone'],['21:30–22:00','Set Phase 5 mastery goals']]],
+  ];
+
+  // PHASE 5: MASTERY (weeks 34-36)
+  if (w >= 34) return [
+    [T.MODEL, 'Silver Bullet — Consistent Mastery',
+      ['Only A+ setups forever','Scale position size gradually','Target prop firm'],
+      ['🎯 Continue Silver Bullet execution — routine now','📈 Gradually increase position size as confidence and consistency grows','💰 Prop firm application if not yet done — FTMO or similar','📝 Daily journal maintained — never skip it'],
+      'Mastery is not a destination — it\'s a daily practice. The best traders in the world still journal, still review, still refine. Mastery means the model is automatic but the discipline to follow rules never relaxes.',
+      'You are in the top 5% of Forex traders now. Not because of luck or talent. Because you studied systematically every night for 8 months. That consistency is your edge — and it always will be.',
+      [['20:00–20:30','Pre-trade bias analysis'],['20:30–21:10','Kill zone review and trade execution/journaling'],['21:10–22:00','Journal entry, stats update, next day preparation']]],
+
+    [T.JOURNAL, 'Master Trader Journal Practice',
+      ['Full trade review','Monthly P&L calculation','Long-term tracking'],
+      ['📊 Monthly P&L in R — what is your monthly expectancy?','📈 Are you improving month over month?','📝 Identify your best performing setup variants','💰 Calculate: at current R/month, what account size gives you full-time income?'],
+      'The master trader journal looks months into the future. You\'re not tracking individual trades anymore — you\'re tracking your career. Monthly R is now the key metric.',
+      'Calculate your income potential: 5R/month on a $10K account = 5% = $500. On $50K prop firm = $2,500/month. On $200K prop = $10,000/month. This is the trajectory. Keep compounding.',
+      [['20:00–21:00','Monthly statistics review and income projection'],['21:00–21:30','Long-term trading career planning'],['21:30–22:00','Journal: where do you want to be as a trader in 2027?']]],
+
+    [T.REST, 'Year-End Mastery Reflection',
+      ['Year-end review','From zero to profitable','Next year plan'],
+      ['🎉 YEAR-END — December 31, 2026','📓 Read every journal entry from April 20 to today','💭 Who were you as a trader on April 20? Who are you today?','🎯 2027 trading goals: prop firm, scaling, consistency targets'],
+      'You started this journey on April 20, 2026 with zero ICT knowledge. Tonight is December 31. You are a profitable Silver Bullet trader who understands institutional market mechanics. That is a remarkable achievement.',
+      'The journey from April 20 to December 31 — 8 months of consistent study and practice — has placed you in a position that takes most traders 3-5 years to reach. Happy New Year, Trader. 🎊',
+      [['20:00–21:00','Full year review — read all journals'],['21:00–21:30','Write: "My Trading Transformation 2026"'],['21:30–22:00','Set 2027 trading goals. You are a professional now. Act like one. 🎯']]],
+  ];
+
+  // Default fallback for any week
+  return Array(7).fill([T.REVIEW, 'Review & Practice', ['Study ICT concepts','Chart analysis','Journaling'],
+    ['📖 Study ICT content','📊 Chart analysis session','📝 Update trading journal'],
+    'Keep studying ICT concepts daily.', 'Consistency is the key.',
+    [['20:00–21:00','Study and chart analysis'],['21:00–22:00','Journaling and review']]]);
+}
+
+// ── BUILD DAY MAP ──
+const dayMap = {};
+const startDate = new Date(2026, 3, 20);
+const endDate   = new Date(2026, 11, 31);
+
+let d = new Date(startDate);
+let dayOfWeek = 0; // Apr 20 = Monday
+let currentWeek = 1;
+
+while (d <= endDate) {
+  const plan = getWeekPlan(currentWeek);
+  const dow = dayOfWeek % 7;
+  if (plan && plan[dow]) {
+    const [type, topic, shortTasks, detailTasks, concept, coach, schedule] = plan[dow];
+    const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    dayMap[key] = {
+      date: new Date(d), type, topic, shortTasks, detailTasks,
+      concept, coach, schedule: schedule || [],
+      week: currentWeek, phase: getPhase(currentWeek), dow
+    };
+  }
+  d.setDate(d.getDate() + 1);
+  dayOfWeek++;
+  if (dayOfWeek % 7 === 0) currentWeek++;
+  if (currentWeek > 36) currentWeek = 36;
+}
+
+// ── RENDER ──
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOWS   = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+const DAYNAMES = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+function dayKey(dt) { return `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`; }
+function isToday(dt) { return dayKey(dt) === dayKey(TODAY); }
+function isPast(dt)  { return dt < TODAY && !isToday(dt); }
+
+function renderCalendar(filter = 'all') {
+  const container = document.getElementById('mainContent');
+  container.innerHTML = '';
+
+  for (let month = 3; month <= 11; month++) {
+    const firstDay = new Date(2026, month, 1);
+    const lastDay  = new Date(2026, month + 1, 0);
+
+    let dom = null;
+    for (let dd = 1; dd <= lastDay.getDate(); dd++) {
+      const k = dayKey(new Date(2026, month, dd));
+      if (dayMap[k]) { dom = dayMap[k]; break; }
+    }
+
+    const block = document.createElement('div');
+    block.className = 'month-block';
+    block.id = `month-${month}`;
+
+    const phaseColor = dom ? dom.phase.color : '#fff';
+    const phaseLabel = dom ? dom.phase.label : '';
+
+    block.innerHTML = `
+      <div class="month-header">
+        <div class="month-name" style="color:${phaseColor}">${MONTHS[month]}</div>
+        <div class="month-meta">2026</div>
+        ${phaseLabel ? `<div class="month-phase-tag" style="color:${phaseColor};border-color:${phaseColor};background:${phaseColor}18">${phaseLabel}</div>` : ''}
+      </div>
+      <div class="dow-header">${DOWS.map(d=>`<div class="dow-label">${d}</div>`).join('')}</div>
+    `;
+
+    const startOffset = (firstDay.getDay() + 6) % 7;
+    let cells = [];
+    for (let i = 0; i < startOffset; i++) cells.push(null);
+    for (let dd = 1; dd <= lastDay.getDate(); dd++) cells.push(new Date(2026, month, dd));
+    while (cells.length % 7 !== 0) cells.push(null);
+
+    for (let row = 0; row < cells.length / 7; row++) {
+      const wr = document.createElement('div');
+      wr.className = 'week-row';
+      for (let col = 0; col < 7; col++) {
+        const dt = cells[row * 7 + col];
+        const cell = document.createElement('div');
+        if (!dt) {
+          cell.className = 'day-cell empty';
+        } else {
+          const k = dayKey(dt);
+          const data = dayMap[k];
+          if (!data) {
+            cell.className = 'day-cell empty';
+          } else {
+            const show = filter === 'all' || data.phase.id === filter;
+            if (!show) {
+              cell.className = 'day-cell empty';
+              wr.appendChild(cell);
+              continue;
+            }
+
+            cell.className = `day-cell ${data.type.cls}`;
+            if (isToday(dt)) { cell.className += ' today'; cell.id = 'today-cell'; }
+            else if (isPast(dt)) cell.className += ' past';
+
+            const tasksHtml = data.shortTasks.slice(0,2).map(t =>
+              `<div class="day-task-line">${t}</div>`
+            ).join('');
+
+            cell.innerHTML = `
+              <div class="day-num">${dt.getDate()}${isToday(dt)?'<span class="today-pip"></span>':''}</div>
+              <div class="day-badge" style="background:${data.type.bg};color:${data.type.color}">
+                ${data.type.icon} ${data.type.label}
+              </div>
+              <div class="day-topic">${data.topic}</div>
+              <div class="day-tasks">${tasksHtml}</div>
+              <div class="time-tag">20:00–22:00</div>
+            `;
+            cell.addEventListener('click', () => openModal(data, dt));
+          }
+        }
+        wr.appendChild(cell);
+      }
+      block.appendChild(wr);
+    }
+    container.appendChild(block);
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = Object.keys(dayMap).length;
+  const done  = Object.keys(dayMap).filter(k => isPast(dayMap[k].date)).length;
+  const pct   = Math.round((done/total)*100);
+  document.getElementById('progBar').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = `${done} / ${total} days`;
+}
+
+function openModal(data, dt) {
+  const date = `${DAYNAMES[data.dow]}, ${MONTHS[dt.getMonth()]} ${dt.getDate()}, 2026`;
+  document.getElementById('mTopBar').style.background = `linear-gradient(90deg,${data.phase.color},${data.type.color})`;
+  document.getElementById('mEyebrow').textContent = `${date} · WEEK ${data.week} · 20:00–22:00`;
+  document.getElementById('mHeading').textContent = data.topic;
+  document.getElementById('mTypeRow').innerHTML = `
+    <div class="modal-chip" style="color:${data.type.color};border-color:${data.type.color};background:${data.type.bg}">${data.type.icon} ${data.type.label}</div>
+    <div class="modal-chip" style="color:${data.phase.color};border-color:${data.phase.color};background:${data.phase.color}18">${data.phase.label}</div>
+  `;
+
+  if (data.schedule && data.schedule.length) {
+    document.getElementById('mSchedule').innerHTML = `
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:#00d4aa;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;">⏰ TONIGHT'S SCHEDULE</div>
+      ${data.schedule.map(s=>`
+        <div class="time-slot">
+          <span class="time-label">${s[0]}</span>
+          <span class="time-desc">${s[1]}</span>
+        </div>
+      `).join('')}
+    `;
+  } else {
+    document.getElementById('mSchedule').innerHTML = '';
+  }
+
+  document.getElementById('mTasks').innerHTML = data.detailTasks.map(t =>
+    `<div class="modal-task-item"><span class="modal-task-icon">${t.substring(0,2)}</span><span>${t.substring(2)}</span></div>`
+  ).join('');
+
+  document.getElementById('mConcept').innerHTML = `<strong>📐 ICT CONCEPT EXPLANATION</strong>${data.concept}`;
+  document.getElementById('mCoach').innerHTML = `<strong>🎓 COACH'S NOTE</strong>${data.coach}`;
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) { if (e.target.id === 'modalOverlay') closeModalBtn(); }
+function closeModalBtn() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+function filterPhase(phase, el) {
+  document.querySelectorAll('.phase-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderCalendar(phase);
+}
+
+function scrollToToday() {
+  const el = document.getElementById('today-cell');
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+renderCalendar('all');
+setTimeout(scrollToToday, 400);
+</script>
+</body>
+</html>
